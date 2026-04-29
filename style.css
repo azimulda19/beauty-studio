@@ -1,0 +1,830 @@
+/* 1. НЕГІЗГІ ПАРАМЕТРЛЕР */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fffafb;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 2. HEADER (МӘЗІР) */
+header {
+    background-color: #a37b7b; /* Салонның негізгі түсі */
+    padding: 20px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+nav a:hover, nav a.active {
+    border-bottom: 2px solid white;
+}
+
+/* 3. БАСТЫ БЕТКЕ АРНАЛҒАН (HERO SECTION) */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 0;
+    gap: 40px;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    color: #4a3434;
+    margin-bottom: 20px;
+}
+
+.hero-img img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+}
+
+/* 4. ҚЫЗМЕТТЕР БЕТІ (SERVICES) */
+.section-title {
+    text-align: center;
+    margin: 50px 0;
+    font-size: 2.5rem;
+    color: #4a3434;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.service-card span {
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+    z-index: 5;
+}
+
+/* Баға қабаты (Services үшін) */
+.price-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(74, 52, 52, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 10;
+    padding: 20px;
+}
+
+.service-card.active .price-layer {
+    opacity: 1;
+}
+
+.price-list { width: 100%; }
+.price-list p {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* 5. БАЙЛАНЫС БЕТІ (CONTACTS) */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 50px 0;
+}
+
+.contact-info h2 { margin-bottom: 20px; color: #a37b7b; }
+.contact-info p { margin-bottom: 10px; font-size: 1.1rem; }
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.contact-form button {
+    background: #a37b7b;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* 6. ЖАЛПЫ БЛОКТАР */
+.promo {
+    background: #a37b7b;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    margin: 40px 0;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 60px;
+}
+
+.portfolio-grid img {
+    width: 100%; height: 300px; object-fit: cover; border-radius: 10px;
+}
+/* --- CONTACT MODERN SECTION --- */
+.contact-modern {
+    padding: 60px 0;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.subtitle {
+    color: #a37b7b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #4a3434;
+    margin-top: 10px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Info Side Styles */
+.info-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.info-card h3 {
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+}
+
+.item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.icon { font-size: 1.5rem; }
+
+.social-pills {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.pill {
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.instagram { background: #E1306C; }
+.whatsapp { background: #25D366; }
+
+/* Form Side Styles */
+.form-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.input-group { margin-bottom: 15px; }
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+textarea { height: 100px; resize: none; }
+
+.submit-btn {
+    width: 100%;
+    background: #a37b7b;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.submit-btn:hover { background: #8a6767; }
+
+/* Мобильді нұсқа (телефонда бірінің астына бірі түсуі үшін) */
+@media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
+}
+/* --- 1. НЕГІЗГІ СТИЛЬДЕР --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fffafb;
+    color: #4a3434;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 2. HEADER (ДӘЛ СКРИНШОТТАҒЫДАЙ ТҮС) --- */
+header {
+    background-color: #a37b7b; /* Скриншоттағы негізгі бояу */
+    padding: 25px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: white; /* BS жазуы ақ түсті */
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white; /* Мәзір жазулары ақ түсті */
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav a.active {
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+}
+
+/* --- 3. БАСТЫ БЕТ (HERO-MODERN) --- */
+.hero-modern {
+    padding: 80px 0;
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.top-tag {
+    color: #a37b7b;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: block;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.italic-text {
+    font-style: italic;
+    color: #a37b7b;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background: #a37b7b;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-outline {
+    border: 2px solid #a37b7b;
+    color: #a37b7b;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+}
+
+/* --- 4. БАЙЛАНЫС БЕТІ (CONTACT MODERN) --- */
+.contact-modern {
+    padding: 60px 0;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.info-card, .form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(163, 123, 123, 0.1);
+}
+
+.pill {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-right: 10px;
+    color: white;
+}
+
+.pill.instagram { background: #e1306c; }
+.pill.whatsapp { background: #25d366; }
+
+.submit-btn {
+    background: #a37b7b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* --- 5. ҚЫЗМЕТТЕР КАРТОЧКАСЫ (СКРИНШОТТАҒЫДАЙ) --- */
+.service-card {
+    background: #4a3434; /* Скриншоттағы күңгірт қоңыр түс */
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    text-align: center;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+/* --- 1. НЕГІЗГІ БАПТАУЛАР --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fffafb; /* Сүт түстес жұмсақ фон */
+    color: #4a3434;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* --- 2. HEADER (МӘЗІР) --- */
+header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); /* Мөлдір әрі бұлдыр эффект */
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(163, 123, 123, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #a37b7b;
+    letter-spacing: 2px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #4a3434;
+    margin-left: 30px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: #a37b7b;
+}
+
+/* --- 3. HERO SECTION (БАСТЫ БӨЛІМ) --- */
+.hero-modern {
+    padding: 80px 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.top-tag {
+    color: #a37b7b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: #332222;
+}
+
+.italic-text {
+    font-style: italic;
+    font-weight: 400;
+    color: #a37b7b;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #665555;
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+/* БАТЫРМАЛАР */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-primary {
+    background-color: #a37b7b;
+    color: white;
+    padding: 18px 35px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(163, 123, 123, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #8e6666;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 2px solid #a37b7b;
+    color: #a37b7b;
+    padding: 16px 35px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #a37b7b;
+    color: white;
+}
+
+/* HERO VISUAL (СУРЕТ) */
+.hero-visual {
+    flex: 1;
+    position: relative;
+}
+
+.image-box {
+    position: relative;
+    z-index: 1;
+}
+
+.image-box img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    z-index: 2;
+}
+
+.experience-badge strong {
+    font-size: 2rem;
+    display: block;
+    color: #a37b7b;
+}
+
+/* --- 4. FEATURES (АРТЫҚШЫЛЫҚТАР) --- */
+.features {
+    padding: 100px 0;
+    background: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    background: #fffafb;
+    transition: 0.3s;
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(163, 123, 123, 0.1);
+}
+
+.feature-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* --- 5. МОБИЛЬДІ НҰСҚА (ТҮЗЕТІЛДІ) --- */
+@media (max-width: 992px) {
+    .hero-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-content h1 { font-size: 3rem; }
+    
+    .hero-content p { margin: 0 auto 30px; }
+    
+    .hero-btns { justify-content: center; }
+    
+    .features-grid { grid-template-columns: 1fr; }
+}
+/* --- 2. HEADER (ЖАҢАРТЫЛҒАН ТҮС) --- */
+header {
+    background-color: #a37b7b; /* Скриншоттағыдай әдемі бояу */
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #ffffff; /* Логотип енді ақ түсті */
+    letter-spacing: 2px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff; /* Мәзір жазулары ақ түсті */
+    margin-left: 30px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+    opacity: 0.9;
+}
+
+nav a:hover, nav a.active {
+    color: #ffffff;
+    opacity: 1;
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+}
+/* --- МОБИЛЬДІ НҰСҚА (SMARTPHONES & TABLETS) --- */
+
+@media (max-width: 768px) {
+    /* 1. Шапканы жинақтау */
+    header {
+        padding: 15px 0;
+    }
+    
+    .nav-container {
+        flex-direction: column; /* Лого мен менюді бірінің астына бірін қою */
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        margin-right: 10px;
+        font-size: 0.8rem; /* Жазуларды сәл кішірейту */
+    }
+
+    /* 2. Hero бөлімі (Басты бет) */
+    .hero-modern {
+        padding: 40px 0;
+    }
+
+    .hero-flex {
+        flex-direction: column; /* Мәтін мен суретті бірінің астына бірін қою */
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem; /* Тақырыпты телефонға лайықтап кішірейту */
+        line-height: 1.2;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+        margin: 0 auto 25px;
+    }
+
+    .hero-btns {
+        flex-direction: column; /* Батырмаларды бірінің астына бірін қою */
+        gap: 10px;
+        align-items: center;
+    }
+
+    .btn-primary, .btn-outline {
+        width: 100%; /* Батырмаларды экран еніне жаю */
+        max-width: 280px;
+        padding: 14px;
+        text-align: center;
+    }
+
+    /* 3. Суреттің өлшемі */
+    .image-box {
+        max-width: 100%;
+        margin-top: 30px;
+    }
+
+    .image-box img {
+        height: 350px; /* Телефонда сурет тым ұзын болмауы керек */
+        border-radius: 20px;
+    }
+
+    .experience-badge {
+        bottom: 10px;
+        left: 10px;
+        padding: 15px;
+    }
+
+    /* 4. Артықшылықтар (Features) */
+    .features {
+        padding: 50px 0;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr; /* 3 колонканы 1 колонкаға айналдыру */
+        gap: 20px;
+    }
+
+    .feature-item {
+        padding: 25px;
+    }
+}
