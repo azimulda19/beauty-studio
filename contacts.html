@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Байланыс - Beauty Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">BS</div>
+            <nav>
+                <a href="index.html">Басты бет</a>
+                <a href="services.html">Қызметтер</a>
+                <a href="contacts.html" class="active">Байланыс</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="contact-modern">
+            <div class="contact-header">
+                <span class="subtitle">Кез келген уақытта жазылыңыз</span>
+                <h2 class="main-title">Бізбен байланыс</h2>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="info-side">
+                    <div class="info-card">
+                        <h3>Студия мәліметтері</h3>
+                        <div class="item">
+                            <i class="icon">📍</i>
+                            <div>
+                                <strong>Мекен-жай</strong>
+                                <p>Алматы қаласы, Абай даңғылы 150</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <i class="icon">📞</i>
+                            <div>
+                                <strong>Телефон</strong>
+                                <p>+7 705 725 58 59</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <i class="icon">🕒</i>
+                            <div>
+                                <strong>Жұмыс уақыты</strong>
+                                <p>10:00 - 20:00 (күн сайын)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-pills">
+                            <a href="https://instagram.com" class="pill instagram">Instagram</a>
+                            <a href="https://wa.me/77057255859" class="pill whatsapp">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-side">
+                    <div class="form-card">
+                        <h3>Желіде жазылу</h3>
+                        <p>Мәліметтеріңізді қалдырыңыз, біз сізге WhatsApp арқылы жауап береміз</p>
+                        <form onsubmit="sendToWhatsApp(event)">
+                            <div class="input-group">
+                                <input type="text" id="name" placeholder="Атыңыз" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" id="phone" placeholder="Телефон нөміріңіз" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea id="message" placeholder="Қандай қызметке жазыласыз?"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Сұрату жіберу</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+        let name = document.getElementById('name').value;
+        let phone = document.getElementById('phone').value;
+        let message = document.getElementById('message').value;
+        let myNumber = "77057255859";
+        let text = `Сәлеметсіз бе! %0AМенің атым: ${name}%0AТелефон: ${phone}%0AСұрақ: ${message}`;
+        window.open(`https://wa.me/${myNumber}?text=${text}`, "_blank");
+    }
+    </script>
+
+</body>
+</html>

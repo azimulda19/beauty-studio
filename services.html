@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS - Біздің қызметтер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* КҮШТІ ДИЗАЙН СТИЛЬДЕРІ */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #fffafb; /* Жұмсақ фон */
+            color: #4a3434;
+        }
+
+        header {
+            background: #a37b7b;
+            padding: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: white;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* ҚЫЗМЕТТЕР ГРИДІ */
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #a37b7b;
+            margin: 15px auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .service-card {
+            position: relative;
+            height: 500px;
+            border-radius: 30px; /* Дөңгеленген жиектер */
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: 0.5s ease;
+        }
+
+        .service-card:hover { transform: translateY(-10px); }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+
+        .service-name {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            z-index: 5;
+        }
+
+        /* БАҒА ҚАБАТЫ */
+        .price-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(74, 52, 52, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s ease;
+            z-index: 10;
+            color: white;
+            text-align: center;
+        }
+
+        .service-card.active .price-overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .price-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d8b4b4;
+            padding-bottom: 10px;
+        }
+
+        .price-list { width: 100%; }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+        }
+
+        .price-item span { font-weight: bold; color: #f2dada; }
+
+        /* ПОРТФОЛИО */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 100px;
+        }
+
+        .portfolio-grid img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">BS</a>
+            <nav>
+                <a href="index.html">Басты бет</a>
+                <a href="services.html">Қызметтер</a>
+                <a href="contacts.html">Байланыс</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">Exclusive Services</h1>
+        
+        <div class="services-grid">
+            <div class="service-card" onclick="this.classList.toggle('active')" style="background-image: url('https://i.pinimg.com/originals/04/03/8f/04038f74176d43c38332a58a8d46596d.jpg?nii=t');">
+                <div class="price-overlay">
+                    <h3>Маникюр</h3>
+                    <div class="price-list">
+                        <div class="price-item">Гель-лак <span>5 000 ₸</span></div>
+                        <div class="price-item">Наращивание <span>8 000 ₸</span></div>
+                        <div class="price-item">Дизайн <span>500 ₸</span></div>
+                    </div>
+                </div>
+                <div class="service-name">Маникюр</div>
+            </div>
+
+            <div class="service-card" onclick="this.classList.toggle('active')" style="background-image: url('https://images.unsplash.com/photo-1560869713-7d0a29430803?q=80&w=500');">
+                <div class="price-overlay">
+                    <h3>Шаш күтімі</h3>
+                    <div class="price-list">
+                        <div class="price-item">Қию <span>4 000 ₸</span></div>
+                        <div class="price-item">Бояу <span>12 000 ₸</span></div>
+                        <div class="price-item">Укладка <span>5 000 ₸</span></div>
+                    </div>
+                </div>
+                <div class="service-name">Шаш күтімі</div>
+            </div>
+
+            <div class="service-card" onclick="this.classList.toggle('active')" style="background-image: url('https://i.pinimg.com/originals/76/58/5a/76585a8b9f527f895d441ae879d5191d.jpg?nii=t');">
+                <div class="price-overlay">
+                    <h3>Makeup</h3>
+                    <div class="price-list">
+                        <div class="price-item">Кешкі <span>10 000 ₸</span></div>
+                        <div class="price-item">Күндізгі <span>7 000 ₸</span></div>
+                    </div>
+                </div>
+                <div class="service-name">Makeup</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Work Portfolio</h2>
+        <div class="portfolio-grid">
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=400">
+            <img src="https://avatars.mds.yandex.net/i?id=bddec80c1033b0170b08b55e53b88339_l-5233154-images-thumbs&n=13">
+            <img src="https://i.ytimg.com/vi/6NO2Fomx9QY/hqdefault.jpg">
+            <img src="https://i.pinimg.com/originals/34/97/ea/3497ea974cd883a26a081c79fbc61c31.jpg">
+        </div>
+    </main>
+
+</body>
+</html>
